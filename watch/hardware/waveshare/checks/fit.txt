@@ -1,0 +1,40 @@
+wrist sled    overlap 0.000000 mm3
+wrist fork    overlap 0.000000 mm3
+wrist half-removed fork    overlap 0.000000 mm3
+wrist approach    overlap 0.000000 mm3
+robot sled    overlap 0.000000 mm3
+robot fork    overlap 0.000000 mm3
+robot half-removed fork    overlap 0.000000 mm3
+robot approach    overlap 0.000000 mm3
+core fork    overlap 0.000000 mm3
+core PCB    overlap 0.000000 mm3
+dock PCB    overlap 0.000000 mm3
+glass    overlap 0.000000 mm3
+cowl Waveshare-case-reference    overlap 0.000000 mm3
+cowl Lens    overlap 0.000000 mm3
+cowl Keys    overlap 0.000000 mm3
+cowl USB-surround    overlap 0.000000 mm3
+cowl USB-C    overlap 0.000000 mm3
+cowl USB-tongue    overlap 0.000000 mm3
+cowl Speaker    overlap 0.000000 mm3
+cowl Mic-ports    overlap 0.000000 mm3
+sled watchpcb-FR4    overlap 0.000000 mm3
+sled watchpcb-lands    overlap 0.000000 mm3
+sled watchpcb-bases    overlap 0.000000 mm3
+sled watchpcb-leads    overlap 0.000000 mm3
+sled watchpcb-R    overlap 0.000000 mm3
+sled watchpcb-D    overlap 0.000000 mm3
+sled watchpcb-mark    overlap 0.000000 mm3
+sled watchpcb-ends    overlap 0.000000 mm3
+receiver bodypcb-FR4    overlap 0.000000 mm3
+receiver bodypcb-lands    overlap 0.000000 mm3
+receiver bodypcb-bases    overlap 0.000000 mm3
+receiver bodypcb-leads    overlap 0.000000 mm3
+receiver bodypcb-R    overlap 0.000000 mm3
+receiver bodypcb-D    overlap 0.000000 mm3
+receiver bodypcb-mark    overlap 0.000000 mm3
+receiver bodypcb-ends    overlap 0.000000 mm3
+receiver P1-P4-feet    overlap 0.000000 mm3
+receiver Barrels    overlap 0.000000 mm3
+receiver Contact-travel    overlap 0.000000 mm3
+Reverse insertion blocked in both receivers. Locked lift of 1 mm blocked. CAD nominal only.

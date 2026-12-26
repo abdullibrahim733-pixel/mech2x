@@ -1,0 +1,42 @@
+[
+  {
+    "id": "arm",
+    "name": "Robotic arm",
+    "program": "Joint monitor",
+    "version": "1.0.0",
+    "steps": ["joints", "torque", "temp"],
+    "description": "Read joint angles, torque and motor temperature."
+  },
+  {
+    "id": "rover",
+    "name": "Autonomous car",
+    "program": "Road survey",
+    "version": "1.0.0",
+    "steps": ["range", "speed", "battery"],
+    "description": "Check obstacle distance, wheel speed and charge."
+  },
+  {
+    "id": "dog",
+    "name": "Robot dog",
+    "program": "Balance check",
+    "version": "1.0.0",
+    "steps": ["tilt", "feet", "battery"],
+    "description": "Read body tilt, foot contacts and battery level."
+  },
+  {
+    "id": "scout",
+    "name": "Search robot",
+    "program": "Site scan",
+    "version": "1.0.0",
+    "steps": ["range", "light", "temp"],
+    "description": "Sample distance, ambient light and temperature."
+  },
+  {
+    "id": "meter",
+    "name": "Meter station",
+    "program": "Energy log",
+    "version": "1.0.0",
+    "steps": ["voltage", "current", "watts"],
+    "description": "Monitor voltage, current and power from a meter."
+  }
+]

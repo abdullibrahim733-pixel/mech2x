@@ -1,0 +1,28 @@
+MECH2X  |  ORBIT W1     /     ENGINEERING SAMPLE RFQ     /     HOLD FOR REVIEW
+
+Please quote one design, five individual boards, each with the same four top
+SMT parts. Also quote the five bare boards separately. Please include freight,
+lead time, setup, stencil, minimum part quantities, inspection and any extra
+panel or test fees. No production authorization is implied.
+
+Upload W1-Gerber-Drill.zip for fabrication. For SMT add W1-BOM.csv and
+W1-CPL.csv. The manual schedule is a separate operation. Do not upload
+W1-manual.csv as a second assembly BOM. All coordinates are mm from the
+lower-left bounding-box corner, viewed from the top, +Y up.
+
+24 x 24 mm, R2 corners, 1.6 mm FR-4, 2 layers, 1 oz outer copper, green mask,
+white legend on both faces, ENIG both faces, lead-free assembly. No added
+order marks on contact surfaces. No substitution of HASL. Standard ENIG
+is for initial contact testing. Discuss wear plating for extended cycling.
+Four 2.3 mm NPTHs and five 0.40 mm plated vias. Keep vias tented.
+Do not change finished thickness or add breakaway tabs without review.
+
+SMT only on top. D1 and D2 cathode bars face LEFT toward P1 and P2 when
++Y is up. R1 and R2 are 470 ohm 0805. Confirm library rotation visually.
+Preserve bare J1 wire pads, P1-P4 front pads and rear lands. No stencil
+apertures there. Please return a placement preview before assembly.
+Quote the following as a separate optional hand operation on ONE board.
+Fit four Mill-Max 0900-0-15-20-76-14-11-0 upright to top pads P1-P4 with a
+fixture. Centres from lower left are (8,17.5), (8,6.5), (16,17.5), (16,6.5).
+Check base fit, solder fillets, plunger travel and coplanarity. Confirm stock.
+No hand operation on the other four boards. The watch is not part of this RFQ.

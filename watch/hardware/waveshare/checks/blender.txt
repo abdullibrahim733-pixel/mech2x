@@ -1,0 +1,7 @@
+00:02.163  blend            | Read blend: "watch/hardware/waveshare/cad/Orbit-W1.blend"
+objects 218 timeline 180
+wrist -54.0
+robot 54.0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-11 11:29:21)
+
+Blender quit

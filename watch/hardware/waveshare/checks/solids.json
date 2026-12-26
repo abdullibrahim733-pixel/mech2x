@@ -1,0 +1,60 @@
+{
+  "01-Pearl-cowl": {
+    "mm": [
+      45.8,
+      54.6,
+      13.4
+    ],
+    "watertight": true,
+    "solid": true
+  },
+  "02-Keyed-sled": {
+    "mm": [
+      38.0,
+      44.0,
+      3.5
+    ],
+    "watertight": true,
+    "solid": true
+  },
+  "03-Pull-fork": {
+    "mm": [
+      41.95,
+      45.8,
+      1.2
+    ],
+    "watertight": true,
+    "solid": true
+  },
+  "04-Wrist-receiver": {
+    "mm": [
+      43.2,
+      61.2,
+      5.05
+    ],
+    "watertight": true,
+    "solid": true
+  },
+  "05-Robot-receiver": {
+    "mm": [
+      43.2,
+      52.0,
+      7.65
+    ],
+    "watertight": true,
+    "solid": true
+  },
+  "Wrist": {
+    "solids": 42,
+    "height": 19.2
+  },
+  "Robot": {
+    "solids": 80,
+    "height": 21.8
+  },
+  "glTF metres": [
+    0.1581,
+    0.0569,
+    0.1612
+  ]
+}

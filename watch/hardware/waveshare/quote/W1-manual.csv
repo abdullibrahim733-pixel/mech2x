@@ -1,0 +1,4 @@
+Applies to,Reference,Qty,Item,Process
+Robot only,P1 P2 P3 P4,4,Mill-Max 0900-0-15-20-76-14-11-0,Hand fit upright after SMT inspection. No paste.
+Watch only,P1 P2 P3 P4,0,Leave top empty,Keep back ENIG free of solder and flux.
+Both boards,J1,3,Insulated fine flexible leads per board,Hand solder top A G B. No power wire.

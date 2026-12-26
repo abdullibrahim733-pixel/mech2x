@@ -1,0 +1,53 @@
+{
+  "core-gauge": {
+    "size": [
+      40.0,
+      48.0,
+      13.9
+    ],
+    "watertight": true
+  },
+  "robot": {
+    "size": [
+      44.8,
+      52.8,
+      7.7
+    ],
+    "watertight": true
+  },
+  "wrist": {
+    "size": [
+      44.8,
+      63.3,
+      5.8
+    ],
+    "watertight": true
+  },
+  "fork": {
+    "size": [
+      44.65,
+      48.6,
+      1.05
+    ],
+    "watertight": true
+  },
+  "back": {
+    "size": [
+      40.0,
+      48.0,
+      1.5
+    ],
+    "watertight": true
+  },
+  "midcase": {
+    "size": [
+      40.0,
+      48.0,
+      11.6
+    ],
+    "watertight": true
+  },
+  "mounted assembly solids": 304,
+  "review pages": 7,
+  "logical nets": 37
+}

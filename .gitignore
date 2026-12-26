@@ -1,0 +1,16 @@
+.tools/
+node_modules/
+dist/
+*.log
+*.blend1
+__pycache__/
+.env*
+.mech2x/
+.ruff_cache/
+watch/firmware/Orbit/build/
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.kicad_pro-bak
+
+watch/console/dist-pages/

@@ -1,0 +1,9 @@
+Pad,Core signal,Front X_mm,Front Y_mm,Robot side
+1,GND,0.0,6.9,GND
+2,CORE_TX,4.87904,4.87904,RX
+3,CORE_RX,6.9,0.0,TX
+4,GND,4.87904,-4.87904,GND
+5,SEAT_N,0.0,-6.9,GND
+6,NC6,-4.87904,-4.87904,no pin
+7,NC7,-6.9,-0.0,no pin
+8,NC8,-4.87904,4.87904,no pin

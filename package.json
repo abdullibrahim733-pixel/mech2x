@@ -1,0 +1,38 @@
+{
+  "name": "mech2x",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "vite watch/console",
+    "build": "tsc --noEmit && vite build watch/console",
+    "start": "node watch/bridge/server.mjs",
+    "test": "node --test watch/tests/*.test.mjs",
+    "test:ui": "node watch/tests/browser.mjs",
+    "test:hardware": "node watch/tests/hardware.mjs",
+    "build:pages": "tsc --noEmit && vite build watch/console --mode pages --base=./ --outDir dist-pages",
+    "test:pages": "node watch/tests/pages.mjs",
+    "deploy:pages": "bash watch/console/publish.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "serialport": "^13.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
