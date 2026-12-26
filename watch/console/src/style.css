@@ -1005,17 +1005,20 @@ pre {
     height: 20px;
   }
   .overview {
-    display: block;
-    padding: 0 5% 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 22px 5% 114px;
   }
   .stage {
+    overflow: clip;
     height: min(137vw, 675px);
     margin: 0 -5vw;
   }
   .band {
     mask-image: linear-gradient(
-      transparent 9%,
-      black 20%,
+      transparent 16%,
+      black 25%,
       black 80%,
       transparent 90%
     );
@@ -1030,8 +1033,16 @@ pre {
     bottom: 9px;
   }
   .overview .panel {
-    padding-top: 26px;
-    gap: 22px;
+    display: contents;
+  }
+  .overview .panel > * {
+    width: 100%;
+    max-width: 528px;
+    margin-inline: auto;
+  }
+  .overview .heading {
+    order: -1;
+    z-index: 1;
   }
   .heading h1 {
     font-size: 36px;
@@ -1159,5 +1170,112 @@ pre {
   }
   nav button {
     font-size: 10px;
+  }
+}
+
+.overview .heading {
+  gap: clamp(10px, 1.1vw, 18px);
+}
+.filmTrigger {
+  margin-left: auto;
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 18px 0 15px;
+  letter-spacing: -0.02em;
+}
+.filmTrigger svg {
+  color: var(--orange);
+}
+html:has(.filmDialog[open]) {
+  overflow: hidden;
+}
+.filmDialog {
+  --ratio: 16 / 9;
+  background: #191a1a;
+  color: white;
+  max-width: min(94vw, 1200px, calc((100dvh - 96px) * var(--ratio)));
+  max-height: 97dvh;
+  border-radius: 19px;
+  box-shadow: 0 20px 100px #0006;
+}
+.filmDialog.portrait {
+  --ratio: 9 / 16;
+}
+.filmDialog::backdrop {
+  background: #0d0e0fb8;
+  backdrop-filter: blur(12px);
+}
+.filmBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px 8px 20px;
+}
+.filmBar h2 {
+  font-size: 17px;
+}
+.filmBar span {
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  color: #ccc;
+  margin-left: 9px;
+}
+.filmBar .round {
+  color: white;
+  background: #ffffff14;
+  border: none;
+}
+.filmBar .round:hover {
+  background: #ffffff2b;
+}
+.filmDialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  background: #0d0e0f;
+  object-fit: contain;
+}
+.filmDialog p {
+  padding: 12px 20px;
+  color: white;
+}
+.filmDialog a {
+  color: #ff8859;
+}
+@media (max-width: 480px) {
+  .overview .heading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+  .overview .heading h1 {
+    font-size: 32px;
+  }
+  .overview .badge {
+    justify-self: start;
+    background: none;
+    margin: 0;
+    padding: 2px 1px;
+  }
+  .filmTrigger {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding: 0 15px;
+  }
+}
+@media (min-width: 871px) and (max-width: 1000px) {
+  .filmTrigger {
+    padding: 0 13px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 560px) {
+  .portrait .filmBar h2 {
+    font-size: 14px;
+  }
+  .portrait .filmBar span {
+    display: none;
   }
 }

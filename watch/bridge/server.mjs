@@ -1,5 +1,7 @@
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { readFile, stat } from "node:fs/promises";
+import { pipeline } from "node:stream/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { extname } from "node:path";
 import { timingSafeEqual } from "node:crypto";
@@ -12,11 +14,38 @@ const mime = {
   ".js": "text/javascript",
   ".css": "text/css",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
   ".json": "application/json",
   ".pdf": "application/pdf",
 };
+// Safari probes a small byte range before playback. Support seeking without
+// loading the entire film into memory for each request.
+async function serveFilm(req, res, file) {
+  const { size } = await stat(file);
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+  let start = 0;
+  let end = size - 1;
+  res.setHeader("Accept-Ranges", "bytes");
+  if (range) {
+    start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    if (range[1] && range[2]) end = Math.min(end, Number(range[2]));
+    if (start > end) {
+      res.writeHead(416, { "Content-Range": "bytes */" + size });
+      return res.end();
+    }
+    res.setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
+  }
+  res.writeHead(range ? 206 : 200, {
+    "Content-Type": mime[".mp4"],
+    "Content-Length": end - start + 1,
+  });
+  if (req.method === "HEAD") return res.end();
+  await pipeline(createReadStream(file, { start, end }), res);
+}
 export function bridge(config = process.env) {
   const origin = config.ORBIT_ORIGIN;
   const secret = config.ORBIT_TOKEN;
@@ -57,10 +86,13 @@ export function bridge(config = process.env) {
       if (!/^(assets\/)?[\w.-]+$/.test(asset) || !mime[extname(asset)])
         return reply(404, { error: "Missing resource" });
       try {
-        const bytes = await readFile(new URL(asset, dist));
+        const file = new URL(asset, dist);
+        if (extname(asset) === ".mp4") return await serveFilm(req, res, file);
+        const bytes = await readFile(file);
         res.writeHead(200, { "Content-Type": mime[extname(asset)] });
         return res.end(bytes);
       } catch {
+        if (res.headersSent) return res.destroy();
         return reply(404, { error: "Run npm run build" });
       }
     }

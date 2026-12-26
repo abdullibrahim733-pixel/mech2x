@@ -1,3 +1,4 @@
+import { verifyLaunchFilm } from "./film.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { preview } from "vite";
@@ -19,6 +20,7 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 try {
+  await verifyLaunchFilm(browser, url);
   const p = await browser.newPage({ viewport: { width: 1190, height: 810 } });
   p.setDefaultTimeout(65000);
   const errors = [];

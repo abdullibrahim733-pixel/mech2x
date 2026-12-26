@@ -1,3 +1,4 @@
+import { verifyLaunchFilm } from "./film.mjs";
 import { chromium } from "playwright";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -17,6 +18,7 @@ const browser = await chromium.launch({
   ],
 });
 try {
+  await verifyLaunchFilm(browser, url);
   const desktop = await browser.newPage({
     viewport: { width: 1280, height: 720 },
   });

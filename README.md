@@ -2,9 +2,11 @@
 
 **01 · Orbit One** is a low-cost watch and detachable controller prototype. The watch runs the clock, interface and sensor sequence. Your desktop or VPS handles the models. Each body keeps its own sensors, power, motor control and safety logic.
 
-[Launch the simulator](https://abdullibrahim733-pixel.github.io/mech2x/) · [Explore the C1 hardware](https://abdullibrahim733-pixel.github.io/mech2x/#hardware) · [Try the W1 transfer](https://abdullibrahim733-pixel.github.io/mech2x/waveshare.html)
+[Watch the launch film](https://abdullibrahim733-pixel.github.io/mech2x/#film) · [Launch the simulator](https://abdullibrahim733-pixel.github.io/mech2x/) · [Explore the C1 hardware](https://abdullibrahim733-pixel.github.io/mech2x/#hardware) · [Try the W1 transfer](https://abdullibrahim733-pixel.github.io/mech2x/waveshare.html)
 
 The GitHub Pages demo runs in your browser. Test the module loop, timer and library without a server. Notes and program edits are kept in the current tab until you close it. Download your work to keep a copy. USB, remote jobs and paired devices require the local bridge.
+
+Select **Watch film** on the overview to play the 48-second cinematic cut on desktop or the 20.5-second vertical cut on mobile. The [film project](watch/launch/README.md) includes both edits, captions and the 3D scenes.
 
 ![Orbit One simulator](watch/preview.png)
 
@@ -79,7 +81,7 @@ Enter the token in the desktop and phone browsers via a private transfer. It sta
 The source project lives on `main`. GitHub Pages serves the root of `gh-pages` using the compiled browser demo. Publishing only includes the Vite output, its public assets and a `.nojekyll` file. A push to `main` alone leaves the live site unchanged.
 
 - `npm run build:pages` builds the standalone site in `watch/console/dist-pages`.
-- `npm run test:pages` tests the simulator and both viewers under a project subdirectory using Chrome.
+- `npm run test:pages` tests both film formats, the simulator and both viewers under a project subdirectory using Chrome.
 - From a checkout with write access, `npm run deploy:pages` rebuilds and publishes to `origin/gh-pages`. Review and commit source changes first.
 - `npm run test:pages -- https://abdullibrahim733-pixel.github.io/mech2x/` checks the deployed site.
 

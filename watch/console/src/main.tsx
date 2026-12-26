@@ -34,6 +34,7 @@ import {
   Link2,
   BookOpen,
 } from "lucide-react";
+import { LaunchFilm } from "./LaunchFilm";
 import { Watch, launches } from "./Watch";
 import {
   api,
@@ -151,7 +152,7 @@ function RecordMemo() {
     </div>
   );
 }
-function App() {
+function App({ playFilm }: { playFilm: () => void }) {
   const [s, setState] = useState<State>();
   const [page, setPage] = useState<Page>("Overview");
   const [modal, setModal] = useState<Modal | null>(null);
@@ -426,10 +427,20 @@ function App() {
           <div className="heading">
             <h1>{titles[page]}</h1>
             {page === "Overview" ? (
-              <button className="badge" onClick={() => open("USB watch")}>
-                <i />
-                Simulator
-              </button>
+              <>
+                <button className="badge" onClick={() => open("USB watch")}>
+                  <i />
+                  Simulator
+                </button>
+                <button
+                  className="btn filmTrigger"
+                  aria-haspopup="dialog"
+                  onClick={playFilm}
+                >
+                  <Play aria-hidden="true" size={15} fill="currentColor" />
+                  Watch film
+                </button>
+              </>
             ) : (
               <div className="buttons">
                 {page !== "Activity" && importer}
@@ -1236,17 +1247,35 @@ function Root() {
   useEffect(() => {
     const update = () => {
       set(location.hash);
-      window.scrollTo(0, 0);
+      if (location.hash !== "#film") window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
+  function playFilm() {
+    history.pushState({ playFilm: true }, "", "#film");
+    set("#film");
+  }
+  function closeFilm() {
+    if (history.state?.playFilm) {
+      history.back();
+    } else {
+      // A direct link has no simulator history entry to go back to.
+      history.replaceState(null, "", location.pathname + location.search);
+      set("");
+    }
+  }
   return hash === "#hardware" ? (
     <Suspense fallback={<div className="loading">Orbit One</div>}>
       <Hardware />
     </Suspense>
   ) : (
-    <App />
+    <>
+      <App playFilm={playFilm} />
+      {hash === "#film" && (
+        <LaunchFilm close={closeFilm} play={!!history.state?.playFilm} />
+      )}
+    </>
   );
 }
 createRoot(document.getElementById("root")!).render(<Root />);
